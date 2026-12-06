@@ -1,0 +1,79 @@
+<!doctype html>
+<!-- Cover for #001 Why the sky is blue  ·  reading-steiner. Upload at 1080×1920. Instagram's profile grid crops the middle 1080×1440
+     (y 240–1680) and TikTok/Shorts overlay UI near the edges, so everything that matters sits inside that band.
+     Recipe (references/publish.md §1): number pill · display title with ONE highlighted word · one hero object from the
+     video · a burst of 3–6 term stickers · optional big mark · one hand-written note · outline echo word. No logo, no face. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="rs.css" />
+    <style>
+      .cnum { position: absolute; left: 90px; top: 330px; font: 700 44px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+        background: var(--fg); color: var(--bg); padding: 16px 28px 15px; border-radius: 999px; transform: rotate(-3deg); }
+      .cnum .of { opacity: 0.55; }
+      .cnum:empty { display: none; }
+      .ctitle { position: absolute; left: 90px; top: 450px; width: 900px; font: var(--display-weight) calc(200px * var(--display-scale))/0.92 var(--display);
+        text-transform: var(--display-case); color: var(--fg); }
+      .cecho { top: 1300px; }
+      .cmark { position: absolute; left: 720px; top: 480px; background: var(--line); color: var(--acc); font-size: calc(300px * var(--display-scale));
+        padding: 40px 66px 10px; border-radius: calc(var(--radius) + 8px); box-shadow: 16px 16px 0 var(--acc); transform: rotate(10deg); }
+      .cmark:empty { display: none; }
+      #art { position: absolute; left: 0; top: 960px; width: 1080px; height: 720px; }
+      #art .hero { position: absolute; left: 110px; top: 110px; width: 560px; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center;
+        background: var(--card); color: var(--card-text); border: calc(var(--border) + 2px) solid var(--line); border-radius: calc(var(--radius) + 6px);
+        box-shadow: 0 24px 0 var(--line), 18px 30px 0 var(--shadow); font: 700 84px/1.05 var(--mono); padding: 0 30px; transform: rotate(-7deg); }
+      #art .hero:empty { display: none; }
+      #art .stk { font-size: calc(64px * var(--display-scale)); padding: 14px 24px 8px; box-shadow: 8px 8px 0 var(--line); }
+      #art .stk:empty { display: none; }
+      #art .cnote { font-size: 76px; }
+      #art .cnote:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-bg="cream">
+      <div id="cover" class="clip" data-start="0" data-duration="1" data-track-index="0">
+        <div id="grid"></div>
+        <div class="echo cecho" aria-hidden="true" data-layout-ignore>BLUE BLUE</div>
+        <div class="cnum">#001</div>
+        <div class="ctitle">Why the sky is <span class="hl"><span class="hlbg"></span><span class="hlt">blue</span></span></div>
+        <div class="stk cmark" data-layout-allow-overlap></div>
+        <!-- the art: the scattering diagram from the video, with the terms around it. -->
+        <div id="art" data-layout-allow-overlap>
+          <svg class="fill" style="top: -960px" viewBox="0 0 1080 1920" aria-hidden="true">
+            <path class="stroke bold line" style="stroke-width: 16" d="M60 1300 L400 1300" />
+            <path class="stroke" style="stroke: #2f4bff; stroke-width: 16" d="M435 1235 L260 1095" />
+            <path class="stroke" style="stroke: #2f4bff; stroke-width: 16" d="M565 1235 L770 1080" />
+            <path class="stroke" style="stroke: #2f4bff; stroke-width: 16" d="M432 1365 L250 1490" />
+            <path class="stroke" style="stroke: #2f4bff; stroke-width: 16" d="M568 1365 L790 1470" />
+            <path class="stroke" style="stroke: #e63946; stroke-width: 16" d="M600 1300 L1010 1300" />
+            <circle class="fill-acc" cx="500" cy="1300" r="96" style="stroke: var(--line); stroke-width: 12" />
+            <ellipse class="fill-line" cx="470" cy="1282" rx="11" ry="17" /><ellipse class="fill-line" cx="530" cy="1282" rx="11" ry="17" />
+          </svg>
+          <div class="stk" style="left: 60px; top: 230px; transform: rotate(-5deg)">Sunlight</div>
+          <div class="stk acc" style="left: 800px; top: 60px; transform: rotate(8deg)">Air</div>
+          <div class="stk" style="left: 690px; top: 390px; transform: rotate(-4deg)">Sunsets</div>
+          <div class="stk" style="left: 80px; top: 560px; transform: rotate(4deg); background: #2f4bff; color: #fff">Scattering</div>
+          <div class="note cnote" style="left: 520px; top: 610px; transform: rotate(-3deg)">it's not the ocean!</div>
+        </div>
+        <div id="grain"></div>
+        <div id="vig"></div>
+      </div>
+    </div>
+    <script src="theme.js"></script>
+    <script>
+      // apply the chosen colour field statically (the same fields as the video)
+      const root = document.getElementById("root");
+      const T = window.RS_THEME;
+      const f = T.fields[root.dataset.bg] || T.fields[T.order[0]];
+      const map = { bg: "--bg", fg: "--fg", sub: "--sub", acc: "--acc", accInk: "--acc-ink", alt: "--alt", shadow: "--shadow", dot: "--dot" };
+      Object.entries(map).forEach(([k, v]) => f[k] && root.style.setProperty(v, f[k]));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 0.99);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

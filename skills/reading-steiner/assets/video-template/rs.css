@@ -1,0 +1,131 @@
+/* Reading Steiner video styles: the layout grid and components. Theme values (fonts, colours, radius, border)
+   come from theme.css, which new-video.mjs writes from a theme JSON. Change look-and-feel there, not here.
+   Reference: references/design-system.md */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; margin: 0; overflow: hidden; background: var(--bg); }
+
+/* Field vars (--bg --fg --sub --acc --acc-ink --alt --shadow --dot) live on #root. theme.css sets the first field;
+   rs.js switches them, always under a full-frame cover. */
+#root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+  background: var(--bg); color: var(--fg); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+
+/* ---- background stack: colour field + dot grid (bottom), grain + vignette (top) ---- */
+#grid { position: absolute; inset: 0; z-index: 0; background-color: var(--bg);
+  background-image: radial-gradient(circle, var(--dot) 2.4px, transparent 3px);
+  background-size: 48px 48px; background-position: 24px 24px; }
+#grain { position: absolute; inset: 0; z-index: 7; pointer-events: none; opacity: var(--grain); mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='360'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 1.4 -0.2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+#vig { position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  background: radial-gradient(ellipse 85% 70% at 50% 45%, transparent 55%, rgba(0, 0, 0, var(--vignette)) 100%); }
+#fx { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+#fx > div { position: absolute; opacity: 0; will-change: transform; }
+
+.scene { position: absolute; inset: 0; z-index: 1; transform-origin: 540px 900px; }
+
+/* giant outlined background word: fills the lower frame, decoration only (aria-hidden) */
+.echo { position: absolute; left: -30px; top: 1400px; z-index: 0; white-space: nowrap; text-transform: uppercase;
+  font: var(--display-weight) 470px/0.9 var(--display); color: transparent; -webkit-text-stroke: 4px var(--fg); opacity: 0.13; }
+.echo.top { top: 330px; }
+
+/* ---- header (y 268): series pill + progress segments, or #NNN · tag ---- */
+#series { position: absolute; z-index: 5; left: 72px; top: 268px; width: 936px; display: flex; align-items: center; gap: 22px; }
+#series .day { flex: none; font: 700 30px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+  background: var(--fg); color: var(--bg); padding: 12px 20px 11px; border-radius: 999px; }
+#series .day i { font-style: normal; opacity: 0.55; }
+#series .bar { flex: 1; display: grid; grid-template-columns: repeat(var(--n), 1fr); gap: 6px; }
+#series .bar i { height: 14px; border-radius: 7px; background: var(--fg); opacity: 0.2; }
+#series .bar i.on { opacity: 1; }
+#series .bar i.now { background: var(--acc); opacity: 1; box-shadow: 0 0 0 3px var(--fg); }
+#series .tag { font: 700 30px/1 var(--sans); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* ---- type ---- */
+.head { position: absolute; left: 72px; top: 340px; width: 936px; font: var(--display-weight) calc(128px * var(--display-scale))/0.98 var(--display);
+  text-transform: var(--display-case); letter-spacing: 0.005em; color: var(--fg); }
+.head.md { font-size: calc(104px * var(--display-scale)); }
+.head.xl { font-size: calc(176px * var(--display-scale)); }
+.sub { position: absolute; left: 72px; width: 936px; font: 700 50px/1.15 var(--sans); color: var(--fg); letter-spacing: -0.01em; }
+.kicker { position: absolute; display: inline-block; font: 700 34px/1 var(--sans); letter-spacing: 0.07em; text-transform: uppercase;
+  background: var(--fg); color: var(--bg); padding: 14px 24px 13px; border-radius: 999px; transform: rotate(-2deg); }
+.kicker.acc { background: var(--acc); color: var(--acc-ink); box-shadow: 6px 6px 0 var(--shadow); }
+.note { position: absolute; font: 700 72px/1 var(--hand); color: var(--fg); white-space: nowrap; }
+.note.acc { color: var(--acc); }
+.big { position: absolute; font: var(--display-weight) calc(300px * var(--display-scale))/0.9 var(--display); color: var(--fg); text-transform: var(--display-case); }
+.label { position: absolute; font: 700 32px/1.2 var(--sans); color: var(--sub); text-transform: uppercase; letter-spacing: 0.06em; }
+.card .label { color: var(--card-text); opacity: 0.6; }
+.mono { font-family: var(--mono); }
+
+/* highlighter block behind one word (RS.highlight sweeps .hlbg in) */
+.hl { position: relative; isolation: isolate; display: inline-block; color: var(--acc-ink); padding: 0 0.1em 0.06em; }
+.hl .hlt { position: relative; z-index: 1; }
+.hl .hlbg { position: absolute; z-index: 0; left: 0; right: 0; top: 0.04em; bottom: 0.02em; background: var(--acc); border-radius: 0.07em; transform-origin: 0 50%; }
+/* masked word reveal (RS.headIn) */
+.wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 0.1em 0.08em; margin: 0 -0.1em -0.08em; }
+.wi { display: inline-block; }
+
+/* ---- stage (y 700–1180) ---- */
+.stage { position: absolute; left: 72px; top: 700px; width: 936px; height: 470px; }
+svg.fill { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+
+/* card: paper, line border, hard offset shadow */
+.card { position: absolute; background: var(--card); color: var(--card-text); border: var(--border) solid var(--line); border-radius: var(--radius);
+  box-shadow: 14px 14px 0 var(--shadow); padding: 26px 36px; font: 700 52px/1.15 var(--sans); }
+.card.acc { background: var(--acc); color: var(--acc-ink); }
+.card.dark { background: var(--line); color: var(--card); }
+.float { position: absolute; } /* wrapper for RS.breathe so it never fights an entrance */
+
+/* chip: a chunky mono block (a token, a word, a value). Add <span class="eye l"></span><span class="eye r"></span> for a mascot. */
+.chip { position: absolute; display: inline-flex; align-items: center; justify-content: center; height: 136px; padding: 0 44px;
+  background: var(--card); color: var(--card-text); border: calc(var(--border) + 1px) solid var(--line); border-radius: calc(var(--radius) + 2px);
+  box-shadow: 10px 10px 0 var(--shadow); font: 700 66px var(--mono); white-space: nowrap; }
+.chip .eye { position: absolute; top: -40px; width: 20px; height: 30px; border-radius: 50%; background: var(--fg); }
+.chip .eye.l { left: calc(50% - 44px); }
+.chip .eye.r { left: calc(50% + 24px); }
+.chip.acc { background: var(--acc); color: var(--acc-ink); }
+.chip.sm { height: 96px; padding: 0 26px; border-width: var(--border); border-radius: calc(var(--radius) * 0.8); box-shadow: 8px 8px 0 var(--shadow); font-size: 46px; }
+.row { position: absolute; display: flex; justify-content: center; align-items: center; gap: 24px; }
+.row .chip { position: relative; }
+
+/* sticker: display type on a paper block (names, labels that slam, walls of terms) */
+.stk { position: absolute; display: inline-block; white-space: nowrap; font: var(--display-weight) calc(96px * var(--display-scale))/1 var(--display); text-transform: var(--display-case);
+  padding: 16px 30px 10px; background: var(--card); color: var(--card-text); border: var(--border) solid var(--line); border-radius: calc(var(--radius) * 0.7); box-shadow: 10px 10px 0 var(--line); }
+.stk.acc { background: var(--acc); color: var(--acc-ink); }
+
+/* bar (RS.grow): score bars, progress, simple charts */
+.sbar { position: absolute; height: 60px; background: var(--card); border: calc(var(--border) - 1px) solid var(--line); border-radius: calc(var(--radius) * 0.45); transform-origin: 0 50%; }
+.sbar.acc { background: var(--acc); }
+
+/* keycap / button (RS.press) */
+.key { position: absolute; width: 420px; height: 230px; background: var(--card); color: var(--card-text); border: calc(var(--border) + 2px) solid var(--line); border-radius: calc(var(--radius) + 6px);
+  box-shadow: 0 22px 0 var(--line); display: flex; align-items: center; justify-content: center; font: 700 72px var(--mono); }
+
+/* SVG primitives (no CSS dasharray: RS.drawOn sets it as an attribute) */
+.stroke { fill: none; stroke: var(--fg); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.stroke.thin { stroke-width: 3; }
+.stroke.bold { stroke-width: 12; }
+.stroke.acc { stroke: var(--acc); }
+.stroke.alt { stroke: var(--alt); }
+.stroke.line { stroke: var(--line); }
+.fill-fg { fill: var(--fg); } .fill-acc { fill: var(--acc); } .fill-card { fill: var(--card); } .fill-line { fill: var(--line); }
+.node { fill: var(--acc); fill-opacity: 0; stroke: var(--fg); stroke-width: 7; }
+
+/* mono type-on with a block cursor (RS.typeOn) */
+.typed { position: relative; font-family: var(--mono); white-space: pre; }
+.typed .cur { position: absolute; top: 0.08em; width: 0.6em; height: 1.1em; background: var(--acc); }
+
+/* ---- captions: sans 700 uppercase, centred, y 1220–1410, the spoken word on an accent block ---- */
+#captions { position: absolute; z-index: 6; left: 120px; top: var(--cap-top, 1220px); width: 820px; height: 190px; }
+.cg { position: absolute; left: 0; right: 0; top: 0; text-align: center; font: 700 76px/1.1 var(--sans); text-transform: uppercase;
+  letter-spacing: -0.01em; color: var(--fg); opacity: 0; transform-origin: 50% 0; }
+.cg .w { display: inline-block; padding: 0 10px; border-radius: 14px; }
+.cg .w.on { background: var(--acc); color: var(--acc-ink); }
+
+/* ---- end card: your sting video, or the built-in brand card ---- */
+#end { position: absolute; z-index: 8; left: 0; top: 0; width: 1080px; height: 1920px; }
+/* the brand card is bottom-anchored at y 1100, so a two-line name grows upwards and never hits the next-up line */
+#end .endbox { position: absolute; left: 130px; width: 820px; bottom: 820px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center; }
+#end .brand { font: var(--display-weight) calc(150px * var(--display-scale))/0.95 var(--display);
+  text-transform: var(--display-case); color: var(--fg); }
+#end .brand .hl .hlbg { transform: none; }
+#end .handle { font: 700 44px/1 var(--mono); color: var(--sub); }
+#next { position: absolute; z-index: 9; left: 190px; width: 700px; top: 1140px; text-align: center; font: 700 40px/1.35 var(--sans); color: var(--sub); text-transform: uppercase; letter-spacing: 0.04em; }
+#next b { display: block; color: var(--fg); font: var(--display-weight) calc(64px * var(--display-scale))/1.05 var(--display); text-transform: var(--display-case); letter-spacing: 0.01em; margin-top: 6px; }

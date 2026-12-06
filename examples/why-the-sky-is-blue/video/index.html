@@ -1,0 +1,214 @@
+<!doctype html>
+<!-- #001 Why the sky is blue  ·  made with the reading-steiner skill (references/design-system.md)
+     Layers, bottom to top: grid · scenes (one <section> per chapter of 2–4 script lines) · fx (transition covers)
+     · header · captions · grain/vignette · end card.
+     Each <section> declares its colour field (data-bg, a field name from theme.css/theme.js) and how we get INTO it (data-tx).
+     RS.finish() wires the transitions; fields only change under a full cover, so cuts never glitch.
+     Scene and root timings are written by make-captions.mjs --apply from the voiceover: don't hand-edit them.
+     Example video: why the sky is blue (short tier, theme bold-blocks). -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="rs.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="41.44" data-width="1080" data-height="1920"
+         data-num="1" data-series="" data-series-label="Part" data-tag="" data-header="on" data-end-card="3.5">
+
+      <div id="grid" class="clip" data-start="0" data-duration="41.44" data-span="all" data-track-index="0"></div>
+
+      <!-- s01 · HOOK (lines 1-2). On screen at frame 0: the myth headline and the ocean card. -->
+      <section id="s01" class="clip scene" data-lines="1-2" data-bg="cream" data-start="0.000" data-duration="5.760" data-track-index="1">
+        <div class="echo">SKY SKY</div>
+        <div class="head xl" id="h1a">Not the <span class="hl">ocean</span></div>
+        <div class="head xl" id="h1b">It's the <span class="hl">air</span></div>
+        <div class="float" id="oceanf" style="left: 170px; top: 760px">
+          <div class="card" id="ocean" style="position: relative; width: 740px; height: 330px; padding: 0; overflow: hidden">
+            <div class="label" style="left: 40px; top: 34px">the ocean?</div>
+            <svg width="728" height="318" style="position: absolute; left: 0; top: 0">
+              <path class="stroke bold alt" d="M40 170 q55 -50 110 0 t110 0 t110 0 t110 0 t110 0 t110 0" />
+              <path class="stroke bold alt" d="M40 240 q55 -50 110 0 t110 0 t110 0 t110 0 t110 0 t110 0" />
+            </svg>
+          </div>
+        </div>
+        <div class="stk acc" id="nope" data-rot="-10" data-layout-allow-overlap style="left: 560px; top: 700px">NOPE</div>
+        <div class="float" id="airf" style="left: 150px; top: 800px">
+          <div class="row" id="air" style="position: relative; width: 780px; gap: 40px">
+            <div class="chip">N2<span class="eye l"></span><span class="eye r"></span></div>
+            <div class="chip acc">O2<span class="eye l"></span><span class="eye r"></span></div>
+            <div class="chip">N2<span class="eye l"></span><span class="eye r"></span></div>
+          </div>
+        </div>
+        <div class="label" id="airlbl" style="left: 150px; top: 990px; width: 780px; text-align: center">air molecules</div>
+        <div class="note acc" id="how" style="left: 560px; top: 1060px; transform: rotate(-4deg)">here's how!</div>
+      </section>
+
+      <!-- s02 · THE PICTURE (lines 3-4): white light is every colour; on its way down it meets air molecules. -->
+      <section id="s02" class="clip scene" data-lines="3-4" data-bg="blue" data-tx="flood" data-tx-at="540,900" data-start="5.760" data-duration="7.680" data-track-index="1">
+        <div class="echo">LIGHT LIGHT</div>
+        <div class="head md" id="h2a">White is <span class="hl">every</span> colour</div>
+        <div class="head md" id="h2b">Then it hits <span class="hl">air</span></div>
+        <div class="card" id="sun" style="left: 290px; top: 720px; width: 500px; text-align: center; font-size: 60px">sunlight</div>
+        <div class="row" id="spec" style="left: 72px; top: 930px; width: 936px; gap: 26px">
+          <div class="chip sm" style="width: 112px; padding: 0; background: #e63946"></div>
+          <div class="chip sm" style="width: 112px; padding: 0; background: #ff8c1a"></div>
+          <div class="chip sm" style="width: 112px; padding: 0; background: #ffd43b"></div>
+          <div class="chip sm" style="width: 112px; padding: 0; background: #2bb673"></div>
+          <div class="chip sm" style="width: 112px; padding: 0; background: #4f8bff"></div>
+          <div class="chip sm" style="width: 112px; padding: 0; background: #8b5cf6"></div>
+        </div>
+        <svg class="fill" id="s2svg">
+          <path id="beam2" class="stroke bold" style="stroke: var(--card)" d="M540 700 L540 960" />
+          <circle class="node m2" cx="390" cy="1040" r="38" />
+          <circle class="node m2" cx="530" cy="1110" r="38" />
+          <circle class="node m2" cx="660" cy="1020" r="38" />
+          <circle class="node m2" cx="770" cy="1120" r="38" />
+          <circle class="node m2" cx="300" cy="1135" r="30" />
+        </svg>
+        <div class="note acc" id="tiny" style="left: 690px; top: 860px; transform: rotate(-5deg)">tiny!</div>
+      </section>
+
+      <!-- s03 · THE STEP (lines 5-8): a molecule knocks blue sideways, red goes straight on; name it; blue reaches you. -->
+      <section id="s03" class="clip scene" data-lines="5-8" data-bg="lemon" data-tx="slab" data-start="13.440" data-duration="12.880" data-track-index="1">
+        <div class="echo">SCATTER SCATTER</div>
+        <div class="head" id="h3a">Blue gets <span class="hl">knocked</span></div>
+        <div class="head" id="h3b">That's <span class="hl">scattering</span></div>
+        <svg class="fill" id="s3svg">
+          <path id="beam3" class="stroke bold line" d="M80 930 L470 930" />
+          <path class="stroke bold blu" style="stroke: #2f4bff" d="M505 880 L330 730" />
+          <path class="stroke bold blu" style="stroke: #2f4bff" d="M575 880 L760 730" />
+          <path class="stroke bold blu" style="stroke: #2f4bff" d="M500 975 L290 1110" />
+          <path class="stroke bold blu" style="stroke: #2f4bff" d="M600 960 L830 1060" />
+          <path id="red3" class="stroke bold" style="stroke: #e63946" d="M612 930 L1000 930" />
+          <path id="toyou" class="stroke bold" style="stroke: #2f4bff" d="M540 995 L540 1060" />
+          <circle id="mol3" class="node" cx="540" cy="930" r="62" />
+        </svg>
+        <div class="chip sm" id="cblue" data-rot="-6" style="left: 90px; top: 700px; background: #2f4bff; color: #fff">blue</div>
+        <div class="chip sm" id="cred" data-rot="5" style="left: 850px; top: 820px; background: #e63946; color: #fff">red</div>
+        <div class="stk" id="you" data-rot="-3" style="left: 440px; top: 1060px">YOU</div>
+      </section>
+
+      <!-- s04 · THE PAYOFF (lines 9-11): at sunset the path is longer, the blue is scattered away, orange and red are left. -->
+      <section id="s04" class="clip scene" data-lines="9-11" data-bg="orange" data-tx="whip" data-start="26.320" data-duration="11.620" data-track-index="1">
+        <div class="echo">SUNSET SUNSET</div>
+        <div class="head md" id="h4">Sunset: a <span class="hl">longer</span> path</div>
+        <div class="label" id="lnoon" style="left: 72px; top: 730px; color: var(--fg)">noon: a little air</div>
+        <div class="sbar" id="bnoon" style="left: 72px; top: 772px; width: 300px"></div>
+        <div class="label" id="lsun" style="left: 72px; top: 870px; color: var(--fg)">sunset: lots of air</div>
+        <div class="sbar acc" id="bsun" style="left: 72px; top: 912px; width: 900px"></div>
+        <div class="chip sm bl4" style="left: 200px; top: 1010px; width: 96px; padding: 0; background: #2f4bff"></div>
+        <div class="chip sm bl4" style="left: 420px; top: 1010px; width: 96px; padding: 0; background: #2f4bff"></div>
+        <div class="chip sm bl4" style="left: 640px; top: 1010px; width: 96px; padding: 0; background: #2f4bff"></div>
+        <div class="chip sm bl4" style="left: 840px; top: 1010px; width: 96px; padding: 0; background: #2f4bff"></div>
+        <div class="stk" id="sorange" data-rot="-5" style="left: 120px; top: 1030px; background: #ffb238">ORANGE</div>
+        <div class="stk" id="sred" data-rot="4" style="left: 600px; top: 1030px; background: #e63946; color: #fff">RED</div>
+        <div class="note" id="same" style="left: 640px; top: 740px; transform: rotate(-5deg)">same air!</div>
+      </section>
+
+      <div id="fx" class="clip" data-start="0" data-duration="41.44" data-span="all" data-track-index="2"></div>
+      <div id="series" class="clip" data-start="0" data-duration="37.94" data-span="body" data-track-index="3"></div>
+      <div id="captions" class="clip" data-start="0" data-duration="37.94" data-span="body" data-track-index="4"></div>
+      <div id="grain" class="clip" data-start="0" data-duration="41.44" data-span="all" data-track-index="5"></div>
+      <div id="vig" class="clip" data-start="0" data-duration="41.44" data-span="all" data-track-index="6"></div>
+
+      <!-- END CARD: nothing is spoken here. A shutter wipes into it. -->
+      <div id="end" class="clip" data-start="37.94" data-duration="3.5" data-span="end" data-track-index="9"><div class="endbox"><div class="brand">Reading Steiner</div><div class="handle">an open-source skill</div></div></div>
+      <div id="next" class="clip" data-start="37.94" data-duration="3.5" data-span="end" data-track-index="10"></div>
+
+      <audio id="vo" src="assets/vo.mp3" data-start="0" data-track-index="7" data-volume="1"></audio>
+      <!-- RS:BED -->
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="captions.js"></script>
+    <script src="rs.js"></script>
+    <script>
+      // ---- scene motion, in global seconds ----
+      // T(id) = scene start, E(id) = scene end, RS.L(n) = script line n starts,
+      // RS.W("word", after, fallback) = when the voice says that word (fallback is used until a voice exists).
+      const T = (id) => Number(document.getElementById(id).dataset.start);
+      const E = (id) => T(id) + Number(document.getElementById(id).dataset.duration);
+      const { W, L } = RS;
+
+      // s01 hook: the myth is on screen at frame 0; "NOPE" slams on "ocean"; on "air" the headline swaps and the molecules arrive.
+      {
+        const t = T("s01");
+        RS.breathe("#oceanf", t + 0.3, W("air", t, t + 3.9));
+        const ocean = W("ocean", t, t + 1.8);
+        RS.slam("#nope", ocean, { from: 2.8, amp: 12 });
+        const air = W("air", L(2) || t + 2.6, t + 3.9);
+        RS.exit(["#h1a", "#oceanf", "#nope"], air - 0.22);
+        RS.headIn("#h1b", air);
+        RS.pop("#air .chip", air + 0.1, { stagger: 0.1 });
+        RS.rise("#airlbl", air + 0.45);
+        RS.breathe("#airf", air + 0.8, E("s01"));
+        RS.rise("#how", W("how", air, air + 1.2), { y: 30 });
+        RS.drift("#s01 .echo", t, E("s01"), -160);
+      }
+
+      // s02 picture: sunlight splits into every colour; then a beam comes down and hits tiny air molecules.
+      {
+        const t = T("s02");
+        RS.headIn("#h2a", t + 0.1);
+        RS.rise("#sun", t + 0.35);
+        RS.pop("#spec .chip", W("every", t, t + 1.6), { stagger: 0.08 });
+        const l4 = L(4) || t + 3.9;
+        RS.exit(["#h2a", "#sun", "#spec"], l4 - 0.2);
+        RS.headIn("#h2b", l4 + 0.05);
+        RS.drawOn("#beam2", W("down", l4, l4 + 0.8), 0.5);
+        const mol = W("molecules", l4, l4 + 2.6);
+        RS.rise("#s02 .m2", W("tiny", l4, mol - 0.4), { stagger: 0.07 });
+        RS.light("#s02 .m2", mol);
+        RS.rise("#tiny", W("tiny", l4, mol - 0.4) + 0.3, { y: 30 });
+        RS.drift("#s02 .echo", t, E("s02"), -160);
+      }
+
+      // s03 step: blue is knocked sideways, red goes straight on; the term is named; scattered blue reaches you.
+      {
+        const t = T("s03");
+        RS.headIn("#h3a", t + 0.15);
+        RS.rise("#mol3", t + 0.2);
+        RS.drawOn("#beam3", t + 0.3, 0.6);
+        const side = W("sideways", t, t + 2.0);
+        RS.drawOn("#s03 .blu", side, 0.45);
+        RS.light("#mol3", side);
+        RS.shake("#s03", side + 0.05, { amp: 8 });
+        const l6 = L(6) || t + 4.1;
+        RS.pop("#cblue", W("blue", l6, l6 + 0.4));
+        const red = W("red", l6, l6 + 2.4);
+        RS.drawOn("#red3", red - 0.1, 0.4);
+        RS.pop("#cred", red + 0.15);
+        const named = W("scattering", L(7) || t + 7.1, t + 8.2);
+        RS.exit("#h3a", named - 0.22);
+        RS.headIn("#h3b", named);
+        const l8 = L(8) || t + 9.4;
+        RS.pop("#you", W("look", l8, l8 + 0.8), { rot: -14 });
+        RS.drawOn("#toyou", W("reaches", l8, l8 + 2.0), 0.3);
+        RS.shake("#you", W("eyes", l8, l8 + 2.6), { amp: 10 });
+        RS.drift("#s03 .echo", t, E("s03"), -200);
+      }
+
+      // s04 payoff: two paths grow; the blue drops off the long one; orange and red are what's left.
+      {
+        const t = T("s04");
+        RS.headIn("#h4", t + 0.15);
+        RS.rise(["#lnoon", "#lsun"], t + 0.5, { stagger: 0.12 });
+        RS.grow(["#bnoon", "#bsun"], W("crosses", t, t + 1.2), { stagger: 0.2, dur: 0.9 });
+        const l10 = L(10) || t + 3.8;
+        RS.pop("#s04 .bl4", W("blue", l10, l10 + 0.6), { stagger: 0.08 });
+        const away = W("away", l10, l10 + 2.0);
+        document.querySelectorAll("#s04 .bl4").forEach((el, i) => RS.exit(el, away + i * 0.12, { y: 90, dur: 0.25 }));
+        const l11 = L(11) || t + 6.6;
+        RS.slam("#sorange", W("orange", l11, l11 + 0.8), { from: 2.4, amp: 10 });
+        RS.slam("#sred", W("red", l11, l11 + 1.4), { from: 2.4, amp: 10 });
+        RS.rise("#same", W("same", l11, l11 + 2.0), { y: 30 });
+        RS.drift("#s04 .echo", t, E("s04"), -160);
+      }
+
+      RS.finish();
+    </script>
+  </body>
+</html>

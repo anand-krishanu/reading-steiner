@@ -1,0 +1,32 @@
+{
+  "name": "editorial",
+  "label": "Editorial",
+  "description": "A magazine look: a big serif display, warm paper and ink, one red accent, thin borders and small radii. Feels like a well-designed explainer article; good for finance, history, culture and news.",
+  "fonts": {
+    "display": { "family": "EB Garamond", "files": { "700": "EBGaramond-700.woff2", "400": "EBGaramond-400.woff2" } },
+    "sans": { "family": "Inter", "files": { "400": "Inter-400.woff2", "700": "Inter-700.woff2" } },
+    "hand": { "family": "Caveat", "files": { "700": "Caveat-700.woff2" } },
+    "mono": { "family": "JetBrains Mono", "files": { "400": "JetBrainsMono-400.woff2", "700": "JetBrainsMono-700.woff2" } }
+  },
+  "tokens": {
+    "card": "#fffaf0",
+    "cardText": "#16161a",
+    "line": "#16161a",
+    "radius": 10,
+    "border": 4,
+    "displayWeight": 700,
+    "displayCase": "none",
+    "displayScale": 0.9,
+    "grain": 0.12,
+    "vignette": 0.16
+  },
+  "fields": {
+    "paper": { "role": "the hook, the recap, the default", "bg": "#f3eee3", "fg": "#16161a", "sub": "#5d574c", "acc": "#d7402b", "accInk": "#fffaf0", "alt": "#1c2f4a", "shadow": "#16161a", "dot": "rgba(22,22,26,0.08)" },
+    "navy":  { "role": "questions, the analogy", "bg": "#1c2f4a", "fg": "#f3eee3", "sub": "#b5c0d0", "acc": "#f0b429", "accInk": "#16161a", "alt": "#d7402b", "shadow": "#0d1726", "dot": "rgba(243,238,227,0.10)" },
+    "sand":  { "role": "steps, examples", "bg": "#e8d5ad", "fg": "#16161a", "sub": "#5b4a2a", "acc": "#d7402b", "accInk": "#fffaf0", "alt": "#1c2f4a", "shadow": "#16161a", "dot": "rgba(22,22,26,0.10)" },
+    "ink":   { "role": "going inside, reveals", "bg": "#16161a", "fg": "#f3eee3", "sub": "#a29d92", "acc": "#f0b429", "accInk": "#16161a", "alt": "#d7402b", "shadow": "#f0b429", "dot": "rgba(243,238,227,0.08)" },
+    "red":   { "role": "problems, warnings, twists", "bg": "#c8372a", "fg": "#fffaf0", "sub": "#f8d3cc", "acc": "#16161a", "accInk": "#fffaf0", "alt": "#f0b429", "shadow": "#16161a", "dot": "rgba(255,250,240,0.12)" }
+  },
+  "order": ["paper", "navy", "sand", "ink", "red"],
+  "endField": "paper"
+}

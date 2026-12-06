@@ -1,0 +1,75 @@
+<!doctype html>
+<!-- Cover for {{TITLE}}  ·  reading-steiner. Upload at 1080×1920. Instagram's profile grid crops the middle 1080×1440
+     (y 240–1680) and TikTok/Shorts overlay UI near the edges, so everything that matters sits inside that band.
+     Recipe (references/publish.md §1): number pill · display title with ONE highlighted word · one hero object from the
+     video · a burst of 3–6 term stickers · optional big mark · one hand-written note · outline echo word. No logo, no face. -->
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="rs.css" />
+    <style>
+      .cnum { position: absolute; left: 90px; top: 330px; font: 700 44px/1 var(--sans); letter-spacing: 0.06em; text-transform: uppercase;
+        background: var(--fg); color: var(--bg); padding: 16px 28px 15px; border-radius: 999px; transform: rotate(-3deg); }
+      .cnum .of { opacity: 0.55; }
+      .cnum:empty { display: none; }
+      .ctitle { position: absolute; left: 90px; top: 450px; width: 900px; font: var(--display-weight) calc(200px * var(--display-scale))/0.92 var(--display);
+        text-transform: var(--display-case); color: var(--fg); }
+      .cecho { top: 1300px; }
+      .cmark { position: absolute; left: 720px; top: 480px; background: var(--line); color: var(--acc); font-size: calc(300px * var(--display-scale));
+        padding: 40px 66px 10px; border-radius: calc(var(--radius) + 8px); box-shadow: 16px 16px 0 var(--acc); transform: rotate(10deg); }
+      .cmark:empty { display: none; }
+      #art { position: absolute; left: 0; top: 960px; width: 1080px; height: 720px; }
+      #art .hero { position: absolute; left: 110px; top: 110px; width: 560px; height: 300px; display: flex; align-items: center; justify-content: center; text-align: center;
+        background: var(--card); color: var(--card-text); border: calc(var(--border) + 2px) solid var(--line); border-radius: calc(var(--radius) + 6px);
+        box-shadow: 0 24px 0 var(--line), 18px 30px 0 var(--shadow); font: 700 84px/1.05 var(--mono); padding: 0 30px; transform: rotate(-7deg); }
+      #art .hero:empty { display: none; }
+      #art .stk { font-size: calc(64px * var(--display-scale)); padding: 14px 24px 8px; box-shadow: 8px 8px 0 var(--line); }
+      #art .stk:empty { display: none; }
+      #art .cnote { font-size: 76px; }
+      #art .cnote:empty { display: none; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-bg="{{COVER_BG}}">
+      <div id="cover" class="clip" data-start="0" data-duration="1" data-track-index="0">
+        <div id="grid"></div>
+        <div class="echo cecho" aria-hidden="true" data-layout-ignore>{{COVER_ECHO}} {{COVER_ECHO}}</div>
+        <div class="cnum">{{COVER_NUM}}</div>
+        <div class="ctitle">{{COVER_TITLE_HTML}}</div>
+        <div class="stk cmark" data-layout-allow-overlap>{{COVER_MARK}}</div>
+        <!-- the art: the video's key object, with the terms bursting out of it. Move, rotate and recolour freely. -->
+        <div id="art" data-layout-allow-overlap>
+          <svg class="fill" style="top: -960px" viewBox="0 0 1080 1920" aria-hidden="true">
+            <path class="stroke bold line" d="M650 1060 L705 1020" /><path class="stroke bold line" d="M670 1180 L740 1175" />
+            <path class="stroke bold line" d="M640 1310 L700 1350" /><path class="stroke bold line" d="M330 1400 L312 1445" />
+          </svg>
+          <div class="hero">{{COVER_HERO}}</div>
+          <div class="stk acc" style="left: 700px; top: -10px; transform: rotate(9deg)">{{STK1}}</div>
+          <div class="stk" style="left: 730px; top: 140px; transform: rotate(-4deg)">{{STK2}}</div>
+          <div class="stk" style="left: 690px; top: 300px; transform: rotate(7deg)">{{STK3}}</div>
+          <div class="stk" style="left: 90px; top: 500px; transform: rotate(4deg)">{{STK4}}</div>
+          <div class="stk acc" style="left: 500px; top: 470px; transform: rotate(-6deg)">{{STK5}}</div>
+          <div class="note cnote" style="left: 470px; top: 610px; transform: rotate(-3deg)">{{COVER_NOTE}}</div>
+        </div>
+        <div id="grain"></div>
+        <div id="vig"></div>
+      </div>
+    </div>
+    <script src="theme.js"></script>
+    <script>
+      // apply the chosen colour field statically (the same fields as the video)
+      const root = document.getElementById("root");
+      const T = window.RS_THEME;
+      const f = T.fields[root.dataset.bg] || T.fields[T.order[0]];
+      const map = { bg: "--bg", fg: "--fg", sub: "--sub", acc: "--acc", accInk: "--acc-ink", alt: "--alt", shadow: "--shadow", dot: "--dot" };
+      Object.entries(map).forEach(([k, v]) => f[k] && root.style.setProperty(v, f[k]));
+      const tl = gsap.timeline({ paused: true });
+      tl.set({}, {}, 0.99);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

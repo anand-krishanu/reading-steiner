@@ -1,0 +1,34 @@
+/* generated from theme "bold-blocks" by reading-steiner: re-run set-theme.mjs instead of editing */
+@font-face { font-family: "RS Display"; src: url("assets/fonts/Anton-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "RS Sans"; src: url("assets/fonts/SpaceGrotesk-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "RS Sans"; src: url("assets/fonts/SpaceGrotesk-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "RS Hand"; src: url("assets/fonts/Caveat-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "RS Mono"; src: url("assets/fonts/JetBrainsMono-400.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "RS Mono"; src: url("assets/fonts/JetBrainsMono-700.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+
+:root {
+  --display: "RS Display", sans-serif;
+  --sans: "RS Sans", sans-serif;
+  --hand: "RS Hand", cursive;
+  --mono: "RS Mono", monospace;
+  --card: #fffdf7;
+  --card-text: #111014;
+  --line: #111014;
+  --radius: 28px;
+  --border: 6px;
+  --display-weight: 400;
+  --display-case: uppercase;
+  --display-scale: 1;
+  --grain: 0.16;
+  --vignette: 0.22;
+}
+#root {
+  --bg: #f5f1e6;
+  --fg: #111014;
+  --sub: #5e5a52;
+  --acc: #ff5a1f;
+  --acc-ink: #111014;
+  --alt: #2f4bff;
+  --shadow: #111014;
+  --dot: rgba(17,16,20,0.10);
+}

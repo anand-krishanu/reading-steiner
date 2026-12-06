@@ -1,0 +1,22 @@
+# Renders and caches
+out/
+.hyperframes/
+*.hf-cache/
+review*/
+snapshots/
+
+# Tooling
+node_modules/
+.venv*/
+__pycache__/
+*.pyc
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Secrets
+.env
+.env.*
