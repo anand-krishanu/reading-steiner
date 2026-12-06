@@ -1,0 +1,32 @@
+{
+  "name": "chalkboard",
+  "label": "Chalkboard",
+  "description": "A calm classroom look: deep board-green and slate fields, chalk-white text, a chalk-yellow highlighter, hand-written notes everywhere they help. Quieter than Bold Blocks; good for science, maths and history.",
+  "fonts": {
+    "display": { "family": "Anton", "files": { "400": "Anton-400.woff2" } },
+    "sans": { "family": "Inter", "files": { "400": "Inter-400.woff2", "700": "Inter-700.woff2" } },
+    "hand": { "family": "Caveat", "files": { "700": "Caveat-700.woff2" } },
+    "mono": { "family": "JetBrains Mono", "files": { "400": "JetBrainsMono-400.woff2", "700": "JetBrainsMono-700.woff2" } }
+  },
+  "tokens": {
+    "card": "#f7f3e8",
+    "cardText": "#1b1d1f",
+    "line": "#1b1d1f",
+    "radius": 18,
+    "border": 5,
+    "displayWeight": 400,
+    "displayCase": "uppercase",
+    "displayScale": 0.95,
+    "grain": 0.2,
+    "vignette": 0.3
+  },
+  "fields": {
+    "board": { "role": "the hook, the recap, the default", "bg": "#1f3a2e", "fg": "#f1eee4", "sub": "#a9bfb2", "acc": "#f4d35e", "accInk": "#1b1d1f", "alt": "#ef8f7a", "shadow": "#0f1f18", "dot": "rgba(241,238,228,0.08)" },
+    "chalk": { "role": "questions, the analogy", "bg": "#ece7d9", "fg": "#1b1d1f", "sub": "#5d5a52", "acc": "#2f7d5b", "accInk": "#f7f3e8", "alt": "#c4553a", "shadow": "#1b1d1f", "dot": "rgba(27,29,31,0.10)" },
+    "slate": { "role": "steps, examples", "bg": "#232a35", "fg": "#f1eee4", "sub": "#a4adbb", "acc": "#f4d35e", "accInk": "#1b1d1f", "alt": "#7cc6a4", "shadow": "#11151b", "dot": "rgba(241,238,228,0.08)" },
+    "clay":  { "role": "problems, warnings, twists", "bg": "#c4553a", "fg": "#fbf7ee", "sub": "#f6d2c4", "acc": "#f4d35e", "accInk": "#1b1d1f", "alt": "#1f3a2e", "shadow": "#5a2416", "dot": "rgba(251,247,238,0.12)" },
+    "sage":  { "role": "going inside, reveals", "bg": "#a9c8b4", "fg": "#14251c", "sub": "#3d5a48", "acc": "#c4553a", "accInk": "#fbf7ee", "alt": "#232a35", "shadow": "#14251c", "dot": "rgba(20,37,28,0.12)" }
+  },
+  "order": ["board", "chalk", "slate", "clay", "sage"],
+  "endField": "board"
+}
