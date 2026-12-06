@@ -1,0 +1,146 @@
+<!doctype html>
+<!-- {{TITLE}}  ·  made with the reading-steiner skill (references/design-system.md)
+     Layers, bottom to top: grid · scenes (one <section> per chapter of 2–4 script lines) · fx (transition covers)
+     · header · captions · grain/vignette · end card.
+     Each <section> declares its colour field (data-bg, a field name from theme.css/theme.js) and how we get INTO it (data-tx).
+     RS.finish() wires the transitions; fields only change under a full cover, so cuts never glitch.
+     Scene and root timings are written by make-captions.mjs --apply from the voiceover: don't hand-edit them.
+     The four scenes below are a skeleton that shows the patterns. Replace them with your storyboard. -->
+<html lang="{{LANG}}">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <link rel="stylesheet" href="theme.css" />
+    <link rel="stylesheet" href="rs.css" />
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="{{TOTAL}}" data-width="1080" data-height="1920"
+         data-num="{{NUM}}" data-series="{{SERIES}}" data-series-label="{{SERIES_LABEL}}" data-tag="{{TAG}}" data-header="{{HEADER}}" data-end-card="{{END_DUR}}">
+
+      <div id="grid" class="clip" data-start="0" data-duration="{{TOTAL}}" data-span="all" data-track-index="0"></div>
+
+      <!-- s01 · HOOK. Everything is already on screen at frame 0: no entrance on the hook headline or its first visual. -->
+      <section id="s01" class="clip scene" data-lines="1-1" data-bg="{{F1}}" data-start="0" data-duration="5" data-track-index="1">
+        <div class="echo">HOOK HOOK</div>
+        <div class="head xl">Your <span class="hl">hook</span> here</div>
+        <div class="float" id="keyf" style="left: 330px; top: 760px"><div class="key" id="key">Play</div></div>
+        <div class="kicker acc" id="timer" style="left: 760px; top: 720px; transform: rotate(6deg)"><span class="mono" id="secs">0.0</span> sec</div>
+        <div class="card" id="answer" style="left: 150px; top: 1060px; width: 780px; text-align: center">The first visual</div>
+      </section>
+
+      <!-- s02 · QUESTION / PROMISE: a big word slams, becomes three steps, the teacher's note lands. -->
+      <section id="s02" class="clip scene" data-lines="2-3" data-bg="{{F2}}" data-tx="flood" data-tx-at="540,900" data-start="5" data-duration="5" data-track-index="1">
+        <div class="echo">WHY WHY</div>
+        <div class="head md">Then the <span class="hl">question</span></div>
+        <div class="big" id="why" style="left: 250px; top: 700px; color: var(--acc)">WHY?</div>
+        <div class="card stp" style="left: 72px; top: 740px; width: 260px; height: 230px; text-align: center"><div class="label" style="position: static">step</div><div style="font: var(--display-weight) 130px/1 var(--display)">1</div></div>
+        <div class="card stp" style="left: 410px; top: 740px; width: 260px; height: 230px; text-align: center"><div class="label" style="position: static">step</div><div style="font: var(--display-weight) 130px/1 var(--display)">2</div></div>
+        <div class="card stp" style="left: 748px; top: 740px; width: 260px; height: 230px; text-align: center"><div class="label" style="position: static">step</div><div style="font: var(--display-weight) 130px/1 var(--display)">3</div></div>
+        <div class="note acc" id="slow" style="left: 250px; top: 1040px; transform: rotate(-3deg)">one step at a time!</div>
+      </section>
+
+      <!-- s03 · STEP: show the thing in plain words, THEN name it (the headline swaps once). -->
+      <section id="s03" class="clip scene" data-lines="4-5" data-bg="{{F3}}" data-tx="slab" data-start="10" data-duration="5" data-track-index="1">
+        <div class="echo">STEP STEP</div>
+        <div class="kicker" id="step1" style="left: 72px; top: 348px">Step 1</div>
+        <div class="head" id="h3a" style="top: 440px">Show the <span class="hl">thing</span></div>
+        <div class="head" id="h3b" style="top: 440px">Then <span class="hl">name</span> it</div>
+        <div class="card mono" id="whole" style="left: 150px; top: 800px; width: 780px; text-align: center; font-size: 56px">one whole idea</div>
+        <div class="row" id="parts" style="left: 72px; top: 790px; width: 936px">
+          <div class="chip">one<span class="eye l"></span><span class="eye r"></span></div>
+          <div class="chip">whole</div>
+          <div class="chip acc">idea</div>
+        </div>
+      </section>
+
+      <!-- s04 · INSIDE: zoom into a detail, a number counts, a label explains it. -->
+      <section id="s04" class="clip scene" data-lines="6-7" data-bg="{{F4}}" data-tx="zoom" data-start="15" data-duration="5" data-track-index="1">
+        <div class="echo">INSIDE INSIDE</div>
+        <div class="head md">Go <span class="hl">inside</span> it</div>
+        <div class="big" id="n4" style="left: 72px; top: 690px">0</div>
+        <div class="sbar acc" id="b4a" style="left: 72px; top: 1030px; width: 620px"></div>
+        <div class="sbar" id="b4b" style="left: 72px; top: 1110px; width: 380px"></div>
+        <div class="note acc" id="n4note" style="left: 600px; top: 1090px; transform: rotate(-4deg)">see?</div>
+      </section>
+
+      <div id="fx" class="clip" data-start="0" data-duration="{{TOTAL}}" data-span="all" data-track-index="2"></div>
+      <div id="series" class="clip" data-start="0" data-duration="20" data-span="body" data-track-index="3"></div>
+      <div id="captions" class="clip" data-start="0" data-duration="20" data-span="body" data-track-index="4"></div>
+      <div id="grain" class="clip" data-start="0" data-duration="{{TOTAL}}" data-span="all" data-track-index="5"></div>
+      <div id="vig" class="clip" data-start="0" data-duration="{{TOTAL}}" data-span="all" data-track-index="6"></div>
+
+      <!-- END CARD: nothing is spoken here. A shutter wipes into it. -->
+      {{END_HTML}}
+      <div id="next" class="clip" data-start="20" data-duration="{{END_DUR}}" data-span="end" data-track-index="10">{{NEXT_HTML}}</div>
+
+      <!-- RS:VO -->
+      <!-- RS:BED -->
+    </div>
+
+    <script src="theme.js"></script>
+    <script src="captions.js"></script>
+    <script src="rs.js"></script>
+    <script>
+      // ---- scene motion, in global seconds ----
+      // T(id) = scene start, E(id) = scene end, RS.L(n) = script line n starts,
+      // RS.W("word", after, fallback) = when the voice says that word (fallback is used until a voice exists).
+      const T = (id) => Number(document.getElementById(id).dataset.start);
+      const E = (id) => T(id) + Number(document.getElementById(id).dataset.duration);
+      const { W, L } = RS;
+
+      // s01 hook: on screen at frame 0. Motion on top of it starts within 0.4 s.
+      {
+        const t = T("s01");
+        RS.press("#key", t + 0.35);
+        RS.shake("#s01", t + 0.42, { amp: 10 });
+        const done = RS.count("#secs", 0, 3, W("three", t, t + 0.9), 0.8, 1);
+        RS.pop("#answer", done, { rot: -6 });
+        RS.breathe("#keyf", t + 1, E("s01"));
+        RS.drift("#s01 .echo", t, E("s01"), -180);
+      }
+
+      // s02 question: WHY? slams, then turns into three steps, and the note lands.
+      {
+        const t = T("s02");
+        RS.headIn("#s02 .head", t + 0.1);
+        RS.slam("#why", t + 0.75, { from: 2.6 });
+        const l3 = L(3) || t + 2.2;
+        RS.exit("#why", l3 - 0.15);
+        RS.pop("#s02 .stp", l3 + 0.1, { stagger: 0.16 });
+        RS.rise("#slow", l3 + 0.8, { y: 30 });
+        RS.drift("#s02 .echo", t, E("s02"), -160);
+      }
+
+      // s03 step: the whole idea splits into parts; when the term is named, the headline swaps.
+      {
+        const t = T("s03");
+        RS.pop("#step1", t + 0.15, { rot: -14, endRot: -2 });
+        RS.headIn("#h3a", t + 0.3);
+        RS.rise("#whole", t + 0.7);
+        const split = W("split", t, t + 1.6);
+        RS.shake("#whole", split, { amp: 12 });
+        RS.exit("#whole", split + 0.3, { dur: 0.15 });
+        RS.pop("#parts .chip", split + 0.4, { stagger: 0.08 });
+        const named = L(5) || t + 2.8;
+        RS.exit("#h3a", named - 0.2);
+        RS.headIn("#h3b", named);
+        RS.pop("#parts .eye", W("name", named, named + 0.3), { stagger: 0.02, dur: 0.35, rot: 0 });
+        RS.drift("#s03 .echo", t, E("s03"), -200);
+      }
+
+      // s04 inside: a number counts up, two bars grow to compare, the note lands.
+      {
+        const t = T("s04");
+        RS.headIn("#s04 .head", t + 0.15);
+        RS.slam("#n4", t + 0.6, { amp: 10 });
+        RS.count("#n4", 0, 100, t + 0.9, 1.0, 0, "%");
+        RS.grow(["#b4a", "#b4b"], t + 1.4, { stagger: 0.15 });
+        RS.rise("#n4note", t + 2.2, { y: 30 });
+        RS.drift("#s04 .echo", t, E("s04"), -150);
+      }
+
+      RS.finish();
+    </script>
+  </body>
+</html>
