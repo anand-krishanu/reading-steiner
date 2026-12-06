@@ -1,0 +1,19 @@
+{
+  "name": "reading-steiner",
+  "owner": {
+    "name": "Krishanu Anand"
+  },
+  "metadata": {
+    "description": "Agent skill for narrated motion-graphics lesson videos (9:16 reels, Shorts, TikToks) built with HyperFrames.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "reading-steiner",
+      "description": "Make narrated motion-graphics lesson videos end to end: scored hook, beginner-friendly script, storyboard, voiceover, word-synced captions, animated scenes, render, cover and post caption.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/reading-steiner"]
+    }
+  ]
+}
